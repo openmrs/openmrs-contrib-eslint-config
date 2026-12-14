@@ -41,6 +41,18 @@ export default [
 
 The named presets don't bundle `eslint-config-prettier`, but they enable no formatting rules of their own, so Prettier and ESLint still won't conflict. Each preset is also available as a subpath import (`@openmrs/eslint-config/base`, `/react`, `/test`, `/e2e`).
 
+### Using with lint-staged
+
+lint-staged passes ESLint each staged file by name, including files that your `ignores` cover, such as `**/*.d.ts` in the first usage example. ESLint warns about every ignored file it's given, so with `--max-warnings 0` the pre-commit hook fails. Add `--no-warn-ignored` to drop that warning:
+
+```json
+"lint-staged": {
+  "*.{ts,tsx}": "eslint --cache --fix --max-warnings 0 --no-warn-ignored"
+}
+```
+
+Files that ESLint does lint still fail the hook on any error or warning.
+
 ## Presets
 
 | Preset  | What it covers | Notable contents |
