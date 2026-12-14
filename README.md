@@ -102,7 +102,7 @@ export default [
 
 The preset is also available from `@openmrs/eslint-config/modals`. Apply it after the default or `base` preset: both configure `no-restricted-imports`, and ESLint replaces that rule's options rather than merging them. The modal preset includes the existing base import restrictions. If your repository adds its own restrictions, preserve those when composing the rule options too.
 
-The rule rejects `Modal` and `ComposedModal` value imports from `@carbon/react`, including aliases, re-exports, and direct `es`/`lib` component imports. It allows type-only imports and modal header/body/footer imports. Namespace imports such as `import * as Carbon` are also rejected, even if only `Carbon.Button` is used; use named imports instead. Dynamic imports and CommonJS calls are outside this rule's scope.
+The rule rejects `Modal` and `ComposedModal` value imports from `@carbon/react`, including aliases and re-exports. It also covers the `es` and `lib` entry points and direct component imports. It allows type-only imports and modal header/body/footer imports. Namespace imports such as `import * as Carbon` are also rejected, even if only `Carbon.Button` is used; use named imports instead. Dynamic imports and CommonJS calls are outside this rule's scope.
 
 Adopt this preset after reviewing existing modal usages. Migration is not automatic: separately mounted modals need parent context passed explicitly, and cancellation and in-flight operations need to preserve their behavior. The framework closes the top modal on Escape, so disabling a modal's close button alone does not prevent dismissal.
 

@@ -12,19 +12,16 @@ export default [
         'error',
         {
           ...importRestrictions,
-          paths: [
-            ...importRestrictions.paths,
+          patterns: [
             {
-              name: '@carbon/react',
+              regex: '^@carbon/react(?:/(?:es|lib)(?:/index(?:\\.js)?)?)?/?$',
               importNames: ['Modal', 'ComposedModal'],
               allowTypeImports: true,
               message,
             },
-          ],
-          patterns: [
             {
               regex:
-                '^@carbon/react/(?:es|lib)/components/(?:Modal(?:/(?:index|Modal))?|ComposedModal(?:/(?:index|ComposedModal))?)(?:\\.js)?$',
+                '^@carbon/react/(?:es|lib)/components/(?:Modal(?:/(?:index|Modal))?|ComposedModal(?:/(?:index|ComposedModal))?)(?:\\.js)?/?$',
               importNames: ['default', 'Modal', 'ComposedModal'],
               allowTypeImports: true,
               message,
