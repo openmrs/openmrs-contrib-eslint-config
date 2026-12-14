@@ -41,11 +41,23 @@ export default [
 
 The named presets don't bundle `eslint-config-prettier`, but they enable no formatting rules of their own, so Prettier and ESLint still won't conflict. Each preset is also available as a subpath import (`@openmrs/eslint-config/base`, `/react`, `/test`, `/e2e`).
 
+### Using with lint-staged
+
+lint-staged passes ESLint each staged file by name, including files that your `ignores` cover, such as `**/*.d.ts` in the first usage example. ESLint warns about every ignored file it's given, so with `--max-warnings 0` the pre-commit hook fails. Add `--no-warn-ignored` to drop that warning:
+
+```json
+"lint-staged": {
+  "*.{ts,tsx}": "eslint --cache --fix --max-warnings 0 --no-warn-ignored"
+}
+```
+
+Files that ESLint does lint still fail the hook on any error or warning.
+
 ## Presets
 
 | Preset  | What it covers | Notable contents |
 | ------- | -------------- | ---------------- |
-| `base`  | TypeScript + import hygiene for all source files | `eslint:recommended`, `typescript-eslint/recommended`, `consistent-type-imports` (permits `typeof import(...)` annotations in tests and `__mocks__`), `no-console` (allows `warn`/`error`), and `no-restricted-imports` guards for `lodash` / `lodash-es` / Carbon; `require()` is allowed only in CommonJS tooling, config files, and `__mocks__` |
+| `base`  | TypeScript + import hygiene for all source files | `eslint:recommended`, `typescript-eslint/recommended`, `consistent-type-imports` (permits `typeof import(...)` annotations in tests and `__mocks__`), `no-console` (allows `warn`/`error`), and `no-restricted-imports` guards for `lodash` / `lodash-es` / Carbon / the global `mutate` from `swr`; `require()` is allowed only in CommonJS tooling, config files, and `__mocks__` |
 | `react` | React components | `react-hooks/rules-of-hooks` |
 | `test`  | Unit/integration tests (`**/*.test.{ts,tsx}`) | `jest-dom` and `testing-library` recommended rules |
 | `e2e`   | Playwright specs (`e2e/**/*.spec.ts`) | `playwright/recommended` |

@@ -60,6 +60,7 @@ for (const code of [
   "import _ from 'lodash-es';",
   "import { Button } from 'carbon-components-react';",
   "import { Add } from '@carbon/icons-react';",
+  "import { mutate } from 'swr';",
 ]) {
   assert.equal((await restrictedImports(optedIn, code)).length, 1, `existing restriction lost for: ${code}`);
 }
